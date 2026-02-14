@@ -1,49 +1,56 @@
-import MovieCard from "../components/MovieCard"
+import MovieCard from "../components/MovieCard";
 
-// Vista de alimentos del cine
 function Alimentos({ cambiarVista }) {
   return (
-    <main
-      style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-        gap: "16px",
-        padding: "16px"
-      }}
-    >
-      <MovieCard
-        title="Palomitas"
-        image="https://www.gastrolabweb.com/u/fotografias/m/2021/2/19/f685x385-8867_46560_5050.jpg"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+    <main style={{ padding: "22px 16px" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+        <div style={{ marginBottom: 16 }}>
+          <h2 style={{ margin: 0, fontSize: 26 }}>Alimentos 🍟</h2>
+          <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.70)" }}>
+            Snacks clásicos para tu función.
+          </p>
+        </div>
 
-      <MovieCard
-        title="Nachos con queso"
-        image="https://static.cinepolis.com/promociones/trivias/promocion-tostitos/Content/img/img-nachos.png"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+        <section
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "18px"
+          }}
+        >
+          <MovieCard
+            title="Palomitas"
+            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHnBBuRlEWp_a9tE9Ol5I3EgQGaMOjKfQX1A&s"
+            onVerDetalle={() => cambiarVista("detalle")}
+          />
 
-      <MovieCard
-        title="Hot Dog"
-        image="https://cuponassets.cuponatic-latam.com/backendMx/uploads/imagenes_descuentos/112483/218bf61b45d80144849fc7674c00e3a004ffcbcb.XL2.jpg"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+          <MovieCard
+            title="Nachos con queso"
+            image="https://img.buzzfeed.com/buzzfeed-static/static/2018-07/26/11/asset/buzzfeed-prod-web-06/sub-buzz-7488-1532617785-2.png?downsize=900:*&output-format=auto&output-quality=auto"
+            onVerDetalle={() => cambiarVista("detalle")}
+          />
 
-      <MovieCard
-        title="Refresco"
-        image="https://www.diarioelindependiente.mx/uploads/2025/09/17575971291811e.jpg"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+          <MovieCard
+            title="Hot Dog"
+            image="https://cuponassets.cuponatic-latam.com/backendMx/uploads/imagenes_descuentos/112483/218bf61b45d80144849fc7674c00e3a004ffcbcb.XL2.jpg"
+            onVerDetalle={() => cambiarVista("detalle")}
+          />
 
-      <MovieCard
-        title="Combo Familiar"
-        image="https://blob.tusbuenasnoticias.com/images/2025/04/11/cuales-son-lo-combos-para-compartir-en-cinepolis-y-sus-precios-en-2025-24a758cd-focus-0-0-825-625.webp"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+          <MovieCard
+            title="Refresco"
+            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjIsawCOQDhhukw_nPR512Ws8FRuH6wV_FIg&s"
+            onVerDetalle={() => cambiarVista("detalle")}
+          />
+
+          <MovieCard
+            title="Combo Familiar"
+            image="https://www.cineprox.com/assets/images/procinal/alimentos/confiteria/productos/combo-deluxe.jpg"
+            onVerDetalle={() => cambiarVista("detalle")}
+          />
+        </section>
+      </div>
     </main>
-  )
+  );
 }
 
-export default Alimentos
+export default Alimentos;

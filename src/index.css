@@ -11,13 +11,30 @@
    VARIABLES Y BASE
 ========================= */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: dark;
-  background-color: #1e1e1e;
-  color: rgba(255, 255, 255, 0.95);
+  --bg: #0b1220;
+  --bg-2: #111a2b;
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.70);
+
+  --primary: #5aaad8;      /* Pedrini */
+  --primary-2: #3b8fbe;    /* Pedrini */
+  --accent: #ffc107;       /* tu botón */
+
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.10);
+
+  --shadow: 0 16px 40px rgba(0,0,0,0.35);
+  --shadow-soft: 0 10px 26px rgba(0,0,0,0.28);
+
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 /* =========================
@@ -26,79 +43,89 @@
 body {
   width: 100%;
   min-height: 100vh;
-  background: #1e1e1e;
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(90,170,216,0.35), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(255,193,7,0.20), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
 
-/* CONTENEDOR PRINCIPAL */
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
 .container {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 30px 20px 60px;
+  padding: 24px 18px 60px;
 }
 
 /* =========================
-   NAVBAR (DRILLOmovies)
+   NAVBAR (si la usas)
+   (la dejo, pero con look Pedrini)
 ========================= */
 .navbar {
   width: 100%;
-  background: #2ecc12;
+  background: linear-gradient(135deg, rgba(90,170,216,0.55), rgba(17,26,43,0.35));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 50px;
+  padding: 18px 22px;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 14px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
 }
 
 /* LOGO */
 .logo {
-  font-size: 42px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
   color: white;
-  letter-spacing: 1px;
 }
 
 /* CONTENEDOR BOTONES NAV */
 .nav-links {
   display: flex;
-  gap: 18px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 /* =========================
-   BOTONES BONITOS (MEJORADOS)
+   BOTONES NAV
 ========================= */
 .nav-links button {
-  background: #121212;
-  color: #ffffff;
-  border: 2px solid transparent;
-  padding: 12px 26px;
-  border-radius: 999px; /* estilo moderno pill */
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   cursor: pointer;
-  transition: all 0.35s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 140ms ease, background 140ms ease, border 140ms ease, box-shadow 140ms ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
 }
 
 .nav-links button:hover {
-  background: linear-gradient(135deg, #000000, #1f1f1f);
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  transform: translateY(-1px);
 }
 
 .nav-links button:active {
-  transform: scale(0.97);
+  transform: translateY(0px) scale(0.98);
 }
 
 /* BOTÓN ACTIVO (opcional) */
 .nav-links button.active {
-  background: #000;
-  border: 2px solid #2ecc12;
-  box-shadow: 0 0 18px rgba(46, 204, 18, 0.4);
+  background: rgba(90,170,216,0.18);
+  border: 1px solid rgba(90,170,216,0.45);
+  box-shadow: 0 0 18px rgba(90, 170, 216, 0.25);
 }
 
 /* =========================
@@ -106,10 +133,10 @@ body {
 ========================= */
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 45px; /* MÁS espacio entre posters */
-  padding-top: 50px;
-  padding-bottom: 60px; /* MÁS espacio vertical */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  padding-top: 18px;
+  padding-bottom: 24px;
   width: 100%;
 }
 
@@ -117,82 +144,82 @@ body {
    CARD DE PELÍCULA (ESTILO CINE)
 ========================= */
 .movie-card {
-  background: #2a2a2a;
+  background: var(--surface);
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid #444;
-  transition: all 0.35s ease;
+  border: 1px solid var(--border);
+  transition: transform 160ms ease, box-shadow 160ms ease, border 160ms ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-bottom: 20px; /* más espacio vertical */
+  box-shadow: var(--shadow-soft);
 }
 
-/* EFECTO HOVER CINEMATOGRÁFICO */
+/* EFECTO HOVER */
 .movie-card:hover {
-  transform: scale(1.04);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
-  border-color: #2ecc12;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(255,255,255,0.16);
 }
 
 /* =========================
-   IMÁGENES (NO SE CORTAN)
+   IMÁGENES (pro)
 ========================= */
 .movie-card img {
   width: 100%;
-  height: auto; /* CLAVE para que no se corten */
-  aspect-ratio: 2 / 3; /* formato póster de cine */
-  object-fit: contain; /* muestra imagen completa */
-  background-color: #000; /* relleno elegante */
-  padding: 12px; /* espacio alrededor de la imagen */
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.05);
 }
 
 /* =========================
    INFORMACIÓN DE LA CARD
 ========================= */
 .movie-info {
-  padding: 20px 20px 25px;
+  padding: 14px 14px 16px;
   text-align: center;
 }
 
-/* TÍTULO DE PELÍCULA */
 .movie-title {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 18px;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
   color: #ffffff;
+  letter-spacing: 0.2px;
 }
 
 /* =========================
    BOTÓN VER DETALLE (PREMIUM)
 ========================= */
 .btn-detalle {
-  background: linear-gradient(135deg, #ffc107, #ff9800);
-  color: #000;
-  border: none;
-  padding: 12px 26px;
+  background: linear-gradient(180deg, #ffd34a 0%, #ffc107 55%, #f0a500 100%);
+  color: #1b1b1b;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 10px 16px;
   border-radius: 12px;
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 900;
+  font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+  box-shadow: 0 10px 18px rgba(255,193,7,0.22);
 }
 
 .btn-detalle:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+  box-shadow: 0 14px 22px rgba(255,193,7,0.28);
 }
 
 .btn-detalle:active {
-  transform: scale(0.95);
+  transform: translateY(1px);
 }
 
 /* =========================
    TIPOGRAFÍA GENERAL
 ========================= */
-h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  text-align: center;
+h1, h2, h3 {
+  letter-spacing: 0.2px;
 }
 
 p {
@@ -201,20 +228,24 @@ p {
 }
 
 /* =========================
+   UTILIDAD: transición visual al cambiar vistas
+========================= */
+.view {
+  animation: fadeUp 220ms ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+
+/* =========================
    RESPONSIVE TABLET
 ========================= */
 @media (max-width: 1024px) {
-  .logo {
-    font-size: 32px;
-  }
-
-  .navbar {
-    padding: 20px 30px;
-  }
-
-  .movies-grid {
-    gap: 35px;
-  }
+  .logo { font-size: 24px; }
+  .navbar { padding: 16px 18px; }
+  .movies-grid { gap: 16px; }
 }
 
 /* =========================
@@ -224,31 +255,30 @@ p {
   .navbar {
     flex-direction: column;
     text-align: center;
-    padding: 20px;
+    padding: 16px;
   }
 
   .nav-links {
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .nav-links button {
-    padding: 10px 20px;
-    font-size: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 
   .movies-grid {
-    grid-template-columns: 1fr; /* una película por fila */
-    gap: 30px;
-    padding-top: 30px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 12px;
   }
 
   .movie-card img {
-    aspect-ratio: 2 / 3;
-    padding: 10px;
+    height: 360px;
   }
 
   .movie-title {
-    font-size: 18px;
+    font-size: 15px;
   }
 }
