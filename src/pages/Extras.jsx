@@ -1,6 +1,14 @@
-import MovieCard from "../components/MovieCard";
+import { useNavigate } from "react-router-dom"
+import MovieCard from "../components/MovieCard"
+import { EXTRAS_DATA } from "../data/extras"
 
-function Extras({ cambiarVista }) {
+function Extras() {
+  const navigate = useNavigate()
+
+  const abrirDetalle = (extra) => {
+    navigate(`/extra/${extra.id}`)
+  }
+
   return (
     <main style={{ padding: "22px 16px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -18,33 +26,18 @@ function Extras({ cambiarVista }) {
             gap: "18px"
           }}
         >
-          <MovieCard
-            title="Dulceria"
-            image="https://hips.hearstapps.com/hmg-prod/images/comida-picoteo-cine-elle-gourmet-1668299382.jpg?resize=980:*"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="VIP"
-            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7fkIunkCXca_XJ0w723V3SDR1-YAjyVt-FA&s"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Promociones"
-            image="https://api.vizionacines.com/storage/settings/qppIsRoHJXAGgqNuHa7HT5bDlfmwIe04dzH4to65.jpg"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Coleccionables"
-            image="https://cinepremiere.com.mx/wp-content/uploads/2018/08/cine-figuras-coleccionables-e1534530374729-1024x558.jpg"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
+          {EXTRAS_DATA.map((extra) => (
+            <MovieCard
+              key={extra.id}
+              title={extra.title}
+              image={extra.image}
+              onVerDetalle={() => abrirDetalle(extra)}
+            />
+          ))}
         </section>
       </div>
     </main>
-  );
+  )
 }
 
-export default Extras;
+export default Extras

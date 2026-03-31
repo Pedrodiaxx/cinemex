@@ -1,4 +1,6 @@
-function Header({ cambiarVista }) {
+import { NavLink } from "react-router-dom"
+
+function Header() {
   const navBtn = {
     padding: "10px 14px",
     borderRadius: "12px",
@@ -8,19 +10,9 @@ function Header({ cambiarVista }) {
     color: "rgba(255,255,255,0.92)",
     fontWeight: 700,
     letterSpacing: "0.2px",
-    transition: "transform 140ms ease, background 140ms ease, border 140ms ease"
-  };
-
-  const onEnter = (e) => {
-    e.currentTarget.style.transform = "translateY(-1px)";
-    e.currentTarget.style.background = "rgba(255,255,255,0.12)";
-    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.18)";
-  };
-  const onLeave = (e) => {
-    e.currentTarget.style.transform = "translateY(0px)";
-    e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.12)";
-  };
+    textDecoration: "none",
+    transition: "all 140ms ease"
+  }
 
   return (
     <header
@@ -31,7 +23,8 @@ function Header({ cambiarVista }) {
         top: 0,
         zIndex: 50,
         backdropFilter: "blur(10px)",
-        background: "linear-gradient(180deg, rgba(11,18,32,0.92) 0%, rgba(11,18,32,0.55) 100%)",
+        background:
+          "linear-gradient(180deg, rgba(11,18,32,0.92) 0%, rgba(11,18,32,0.55) 100%)",
         borderBottom: "1px solid rgba(255,255,255,0.10)"
       }}
     >
@@ -67,45 +60,74 @@ function Header({ cambiarVista }) {
         </div>
 
         <nav style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <button
-            style={navBtn}
-            onMouseEnter={onEnter}
-            onMouseLeave={onLeave}
-            onClick={() => cambiarVista("home")}
+          <NavLink
+            to="/"
+            style={({ isActive }) => ({
+              ...navBtn,
+              background: isActive ? "rgba(255,255,255,0.16)" : navBtn.background,
+              border: isActive
+                ? "1px solid rgba(255,255,255,0.28)"
+                : navBtn.border
+            })}
           >
             Inicio
-          </button>
+          </NavLink>
 
-          <button
-            style={navBtn}
-            onMouseEnter={onEnter}
-            onMouseLeave={onLeave}
-            onClick={() => cambiarVista("cartelera")}
+          <NavLink
+            to="/cartelera"
+            style={({ isActive }) => ({
+              ...navBtn,
+              background: isActive ? "rgba(255,255,255,0.16)" : navBtn.background,
+              border: isActive
+                ? "1px solid rgba(255,255,255,0.28)"
+                : navBtn.border
+            })}
           >
             Cartelera
-          </button>
+          </NavLink>
 
-          <button
-            style={navBtn}
-            onMouseEnter={onEnter}
-            onMouseLeave={onLeave}
-            onClick={() => cambiarVista("alimentos")}
+          <NavLink
+            to="/alimentos"
+            style={({ isActive }) => ({
+              ...navBtn,
+              background: isActive ? "rgba(255,255,255,0.16)" : navBtn.background,
+              border: isActive
+                ? "1px solid rgba(255,255,255,0.28)"
+                : navBtn.border
+            })}
           >
             Alimentos
-          </button>
+          </NavLink>
 
-          <button
-            style={navBtn}
-            onMouseEnter={onEnter}
-            onMouseLeave={onLeave}
-            onClick={() => cambiarVista("extras")}
+          <NavLink
+            to="/extras"
+            style={({ isActive }) => ({
+              ...navBtn,
+              background: isActive ? "rgba(255,255,255,0.16)" : navBtn.background,
+              border: isActive
+                ? "1px solid rgba(255,255,255,0.28)"
+                : navBtn.border
+            })}
           >
             Extras
-          </button>
+          </NavLink>
+
+          <NavLink
+            to="/promociones"
+            style={({ isActive }) => ({
+              ...navBtn,
+              background: isActive ? "rgba(255,255,255,0.16)" : navBtn.background,
+              border: isActive
+                ? "1px solid rgba(255,255,255,0.28)"
+                : navBtn.border
+            })}
+          >
+            Promociones
+          </NavLink>
         </nav>
       </div>
     </header>
-  );
+  )
 }
 
-export default Header;
+export default Header

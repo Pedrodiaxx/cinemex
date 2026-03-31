@@ -1,6 +1,16 @@
-import MovieCard from "../components/MovieCard";
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import MovieCard from "../components/MovieCard"
+import { FOODS } from "../data/foods"
 
-function Alimentos({ cambiarVista }) {
+function Alimentos() {
+  const [activeFood, setActiveFood] = useState(null)
+  const navigate = useNavigate()
+
+  const abrirDetalle = (food) => {
+    navigate(`/alimento/${food.id}`)
+  }
+
   return (
     <main style={{ padding: "22px 16px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -9,6 +19,12 @@ function Alimentos({ cambiarVista }) {
           <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.70)" }}>
             Snacks clásicos para tu función.
           </p>
+
+          {activeFood && (
+            <p style={{ margin: "10px 0 0", color: "rgba(255,255,255,0.75)" }}>
+              <strong>Seleccionado:</strong> {activeFood}
+            </p>
+          )}
         </div>
 
         <section
@@ -18,39 +34,29 @@ function Alimentos({ cambiarVista }) {
             gap: "18px"
           }}
         >
-          <MovieCard
-            title="Palomitas"
-            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHnBBuRlEWp_a9tE9Ol5I3EgQGaMOjKfQX1A&s"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Nachos con queso"
-            image="https://img.buzzfeed.com/buzzfeed-static/static/2018-07/26/11/asset/buzzfeed-prod-web-06/sub-buzz-7488-1532617785-2.png?downsize=900:*&output-format=auto&output-quality=auto"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Hot Dog"
-            image="https://cuponassets.cuponatic-latam.com/backendMx/uploads/imagenes_descuentos/112483/218bf61b45d80144849fc7674c00e3a004ffcbcb.XL2.jpg"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Refresco"
-            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjIsawCOQDhhukw_nPR512Ws8FRuH6wV_FIg&s"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
-
-          <MovieCard
-            title="Combo Familiar"
-            image="https://www.cineprox.com/assets/images/procinal/alimentos/confiteria/productos/combo-deluxe.jpg"
-            onVerDetalle={() => cambiarVista("detalle")}
-          />
+          {FOODS.map((food) => (
+            <div
+              key={food.id}
+              onClick={() => setActiveFood(food.title)}
+              style={{
+                borderRadius: 16,
+                outline:
+                  activeFood === food.title
+                    ? "3px solid rgba(255,193,7,0.35)"
+                    : "none"
+              }}
+            >
+              <MovieCard
+                title={food.title}
+                image={food.image}
+                onVerDetalle={() => abrirDetalle(food)}
+              />
+            </div>
+          ))}
         </section>
       </div>
     </main>
-  );
+  )
 }
 
-export default Alimentos;
+export default Alimentos
